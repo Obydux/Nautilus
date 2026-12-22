@@ -1,21 +1,21 @@
 --- a/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
-@@ -177,14 +_,22 @@
+@@ -176,14 +_,22 @@
          int x = pos.getX();
          int y = pos.getY();
          int z = pos.getZ();
 -        BlockPos checkPos;
-         boolean isTintedGlass = false; // Purpur - allow beacon effects when covered by tinted glass
 +        // Pluto start - Memory allocation optimisations
 +        int x1;
 +        int y1;
 +        int z1;
+         boolean isTintedGlass = false; // Purpur - allow beacon effects when covered by tinted glass
          if (entity.lastCheckY < y) {
 -            checkPos = pos;
 +            x1 = x;
 +            y1 = y;
 +            z1 = z;
-             entity.checkingBeamSections = Lists.newArrayList();
+             entity.checkingBeamSections = new ArrayList<>();
 -            entity.lastCheckY = checkPos.getY() - 1;
 +            entity.lastCheckY = pos.getY() - 1;
          } else {
@@ -27,7 +27,7 @@
          }
  
          BeaconBeamOwner.Section lastBeamSection = entity.checkingBeamSections.isEmpty()
-@@ -192,8 +_,11 @@
+@@ -191,8 +_,11 @@
              : entity.checkingBeamSections.get(entity.checkingBeamSections.size() - 1);
          int lastSetBlock = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
  
@@ -39,9 +39,9 @@
 +            BlockState state = chunk.getBlockStateFinal(x1, y1, z1);
 +            // Pluto end - Memory allocation optimisations
              if (state.getBlock() instanceof BeaconBeamBlock beaconBeamBlock) {
-                 int color = beaconBeamBlock.getColor().getTextureDiffuseColor();
+                 int color = beaconBeamBlock.getColor();
                  if (entity.checkingBeamSections.size() <= 1) {
-@@ -221,7 +_,7 @@
+@@ -220,7 +_,7 @@
                  lastBeamSection.increaseHeight();
              }
  
@@ -50,7 +50,7 @@
              entity.lastCheckY++;
          }
  
-@@ -278,7 +_,7 @@
+@@ -277,7 +_,7 @@
  
              for (int lx = x - step; lx <= x + step && isOk; lx++) {
                  for (int lz = z - step; lz <= z + step; lz++) {

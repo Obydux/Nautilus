@@ -42,7 +42,7 @@ import org.jspecify.annotations.Nullable;
 // TODO: Look into moving this into real time based instead of tick based.
 public class AsyncNaturalSpawner {
     public static void spawnForChunk(
-            final ServerLevel level, final LevelChunk chunk, final NaturalSpawner.SpawnState state, final List<MobCategory> spawningCategories
+        final ServerLevel level, final LevelChunk chunk, final NaturalSpawner.SpawnState state, final List<MobCategory> spawningCategories
     ) {
 
         for (MobCategory mobCategory : spawningCategories) {

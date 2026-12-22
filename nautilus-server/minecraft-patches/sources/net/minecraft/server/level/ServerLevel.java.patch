@@ -9,7 +9,7 @@
      private final ServerWaypointManager waypointManager;
      private EnvironmentAttributeSystem environmentAttributes;
      // Paper - rewrite chunk system
-@@ -771,6 +_,12 @@
+@@ -773,6 +_,12 @@
      }
      // Paper end
  
@@ -22,15 +22,15 @@
      @Override
      public int getNextEntityId() {
          int id = 0;
-@@ -870,14 +_,17 @@
-         if (!this.isDebug() && runs) {
-             long tick = this.getGameTime();
+@@ -868,14 +_,17 @@
+         if (runs) {
+             long gameTime = this.getGameTime();
              profiler.push("blockTicks");
 +            if (plutoConfig().blockTickingModulo > 0 && (plutoConfig().blockTickingModulo == 1 || MinecraftServer.currentTick % plutoConfig().blockTickingModulo == 0)) // Pluto - Configuration for block ticks
-             this.blockTicks.tick(tick, paperConfig().environment.maxBlockTicks, this::tickBlock); // Paper - configurable max block ticks
+             this.blockTicks.tick(gameTime, paperConfig().environment.maxBlockTicks, this::tickBlock); // Paper - configurable max block ticks
              profiler.popPush("fluidTicks");
 +            if (plutoConfig().fluidTickingModulo > 0 && (plutoConfig().fluidTickingModulo == 1 || MinecraftServer.currentTick % plutoConfig().fluidTickingModulo == 0)) // Pluto - Configuration for fluid ticks
-             this.fluidTicks.tick(tick, paperConfig().environment.maxFluidTicks, this::tickFluid); // Paper - configurable max fluid ticks
+             this.fluidTicks.tick(gameTime, paperConfig().environment.maxFluidTicks, this::tickFluid); // Paper - configurable max fluid ticks
              profiler.pop();
          }
  
@@ -40,7 +40,7 @@
              this.raids.tick(this);
          }
  
-@@ -885,6 +_,7 @@
+@@ -883,6 +_,7 @@
          this.getChunkSource().tick(haveTime, true);
          profiler.popPush("blockEvents");
          if (runs) {
@@ -48,7 +48,7 @@
              this.runBlockEvents();
          }
  
-@@ -907,13 +_,16 @@
+@@ -905,13 +_,16 @@
                  profiler.pop();
              }
  
@@ -65,7 +65,7 @@
                                  entity.checkDespawn();
                                  profiler.pop();
                                  if (true) { // Paper - rewrite chunk system
-@@ -927,7 +_,19 @@
+@@ -925,7 +_,19 @@
                                      }
  
                                      profiler.push("tick");
@@ -90,8 +90,8 @@
          int minZ = chunkPos.getMinBlockZ();
          ProfilerFiller profiler = Profiler.get();
          profiler.push("thunder");
--        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.spigotConfig.thunderChance > 0 && this.random.nextInt(this.spigotConfig.thunderChance) == 0) { // Spigot // Paper - Option to disable thunder
-+        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.spigotConfig.thunderChance > 0 && /*simpleRandom.nextInt(this.spigotConfig.thunderChance) == 0*/ chunk.shouldDoLightning(this.random)) { // Spigot // Paper - Option to disable thunder // Paper - optimise random ticking // Pufferfish - replace random with shouldDoLightning
+-        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.paperConfig().environment.thunderChance > 0 && this.random.nextInt(this.paperConfig().environment.thunderChance) == 0) { // Spigot // Paper - Option to disable thunder
++        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.paperConfig().environment.thunderChance > 0 && /*simpleRandom.nextInt(this.paperConfig().environment.thunderChance) == 0*/ chunk.shouldDoLightning(this.random)) { // Spigot // Paper - Option to disable thunder // Paper - optimise random ticking // Pufferfish - replace random with shouldDoLightning
              BlockPos pos = this.findLightningTargetAround(this.getBlockRandomPos(minX, 0, minZ, 15));
              if (this.isRainingAt(pos)) {
                  DifficultyInstance difficulty = this.getCurrentDifficultyAt(pos);
@@ -117,8 +117,8 @@
 +                            bolt.snapTo(Vec3.atBottomCenterOf(pos));
 +                            bolt.setVisualOnly(isTrap);
 +                            this.strikeLightning(bolt, org.bukkit.event.weather.LightningStrikeEvent.Cause.WEATHER); // CraftBukkit
-+                        }
-+                    });
++                            }
++                        });
 +                    return;
 +                }
 +                // Pluto end - Async spawning chunks
@@ -138,7 +138,7 @@
          if (lightningRodTarget.isPresent()) {
              return lightningRodTarget.get();
          }
-@@ -3048,6 +_,7 @@
+@@ -3021,6 +_,7 @@
  
      public boolean canSpreadFireAround(final BlockPos pos) {
          int spreadRadius = this.getGameRules().get(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER);

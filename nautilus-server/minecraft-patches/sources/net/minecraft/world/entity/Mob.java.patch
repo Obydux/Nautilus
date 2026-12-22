@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -226,11 +_,18 @@
+@@ -228,11 +_,18 @@
      public void inactiveTick() {
          super.inactiveTick();
          if (!this.aware) return; // Paper - Do not tick AI for inactive unaware mobs
@@ -22,7 +22,7 @@
              this.targetSelector.tick();
          }
      }
-@@ -802,13 +_,42 @@
+@@ -820,13 +_,42 @@
          return this.isPassenger() || this.isLeashed();
      }
  
@@ -66,7 +66,7 @@
              if (player != null) {
                  // Paper start - Configurable despawn distances
                  final io.papermc.paper.configuration.WorldConfiguration.Entities.Spawning.DespawnRangePair despawnRangePair = this.level().paperConfig().entities.spawning.despawnRanges.get(this.getType().getCategory());
-@@ -857,16 +_,20 @@
+@@ -875,16 +_,20 @@
          int idBasedTickCount = this.tickCount + this.getId();
          if (idBasedTickCount % 2 != 0 && this.tickCount > 1) {
              profiler.push("targetSelector");
@@ -87,7 +87,7 @@
              this.goalSelector.tick();
              profiler.pop();
          }
-@@ -1057,6 +_,13 @@
+@@ -1078,6 +_,13 @@
                  }
                  return null;
              }

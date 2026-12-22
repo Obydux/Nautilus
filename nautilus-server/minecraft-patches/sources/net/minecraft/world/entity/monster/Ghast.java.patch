@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/monster/Ghast.java
 +++ b/net/minecraft/world/entity/monster/Ghast.java
-@@ -374,7 +_,7 @@
+@@ -371,7 +_,7 @@
                  return false;
              }
  
@@ -9,7 +9,7 @@
              if (!fluidState.isEmpty() && (!preciseBlockCollisions || this.mob.collidedWithFluid(fluidState, pos, start, end))) {
                  if (fluidState.is(FluidTags.WATER)) {
                      return canPathThroughWater;
-@@ -531,7 +_,7 @@
+@@ -528,7 +_,7 @@
                  return false;
              }
  

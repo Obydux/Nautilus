@@ -1,15 +1,15 @@
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -83,6 +_,8 @@
+@@ -82,6 +_,8 @@
          public String getType() {
              return "<null>";
          }
 +
 +        @Override public long getChunkPos() { return ChunkPos.ZERO.longKey(); } // Pluto - Optimise block entity ticking
      };
-     private final Map<BlockPos, LevelChunk.RebindableTickingBlockEntityWrapper> tickersInLevel = Maps.newHashMap();
+     private final Map<BlockPos, LevelChunk.RebindableTickingBlockEntityWrapper> tickersInLevel = new HashMap<>();
      private boolean loaded;
-@@ -98,6 +_,18 @@
+@@ -97,6 +_,18 @@
      public boolean needsDecoration;
      // CraftBukkit end
  
@@ -18,7 +18,7 @@
 +    // shouldDoLightning compiles down to 29 bytes, which with the default of 35 byte inlining should guarantee an inline
 +    public final boolean shouldDoLightning(net.minecraft.util.RandomSource random) {
 +        if (this.lightningTick-- <= 0) {
-+            this.lightningTick = random.nextInt(this.level.spigotConfig.thunderChance) << 1;
++            this.lightningTick = random.nextInt(this.level.paperConfig().environment.thunderChance) << 1;
 +            return true;
 +        }
 +        return false;
@@ -28,8 +28,8 @@
      // Paper start
      boolean loadedTicketLevel;
      // Paper end
-@@ -165,6 +_,8 @@
-             }
+@@ -161,6 +_,8 @@
+             this.heightmaps.put(type, new Heightmap(this, type));
          }
  
 +        this.lightningTick = new java.util.Random().nextInt(100000) << 1; // Pufferfish - initialize lightning tick
@@ -37,7 +37,7 @@
          this.postLoad = postLoad;
          this.blockTicks = blockTicks;
          this.fluidTicks = fluidTicks;
-@@ -470,6 +_,23 @@
+@@ -451,6 +_,23 @@
          return this.getBlockEntity(pos, LevelChunk.EntityCreationType.CHECK);
      }
  
@@ -61,7 +61,7 @@
      public @Nullable BlockEntity getBlockEntity(final BlockPos pos, final LevelChunk.EntityCreationType creationType) {
          // CraftBukkit start
          BlockEntity blockEntity = this.level.capturedBlockEntities.get(pos);
-@@ -526,6 +_,30 @@
+@@ -507,6 +_,30 @@
              );
      }
  
@@ -92,7 +92,7 @@
      @Override
      public void setBlockEntity(final BlockEntity blockEntity) {
          BlockPos pos = blockEntity.getBlockPos();
-@@ -934,17 +_,19 @@
+@@ -915,17 +_,19 @@
          private final T blockEntity;
          private final BlockEntityTicker<T> ticker;
          private boolean loggedInvalidBlockState;
@@ -113,7 +113,7 @@
                      try {
                          ProfilerFiller profiler = Profiler.get();
                          profiler.push(this::getType);
-@@ -1048,6 +_,8 @@
+@@ -1029,6 +_,8 @@
          public String toString() {
              return this.ticker + " <wrapped>";
          }

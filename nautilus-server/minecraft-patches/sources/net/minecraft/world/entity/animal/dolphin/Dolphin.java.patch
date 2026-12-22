@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/animal/dolphin/Dolphin.java
 +++ b/net/minecraft/world/entity/animal/dolphin/Dolphin.java
-@@ -556,8 +_,10 @@
+@@ -554,8 +_,10 @@
                      }
  
                      if (nextPos != null) {

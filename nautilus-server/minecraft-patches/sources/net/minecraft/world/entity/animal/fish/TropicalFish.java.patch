@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/animal/fish/TropicalFish.java
 +++ b/net/minecraft/world/entity/animal/fish/TropicalFish.java
-@@ -294,8 +_,10 @@
+@@ -291,8 +_,10 @@
      public static boolean checkTropicalFishSpawnRules(
          final EntityType<TropicalFish> type, final LevelAccessor level, final EntitySpawnReason spawnReason, final BlockPos pos, final RandomSource random
      ) {

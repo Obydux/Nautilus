@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/monster/Shulker.java
 +++ b/net/minecraft/world/entity/monster/Shulker.java
-@@ -414,7 +_,7 @@
+@@ -417,7 +_,7 @@
      }
  
      protected @Nullable Direction findAttachableSurface(final BlockPos target) {
@@ -9,7 +9,7 @@
              if (this.canStayAt(target, direction)) {
                  return direction;
              }
-@@ -448,6 +_,7 @@
+@@ -451,6 +_,7 @@
      }
  
      protected boolean teleportSomewhere() {
